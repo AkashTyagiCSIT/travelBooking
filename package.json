@@ -1,0 +1,27 @@
+{
+  "name": "travel-booking",
+  "version": "1.0.0",
+  "description": "Full-stack MERN travel booking system",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter server dev\" \"pnpm --filter client dev\"",
+    "build": "pnpm --filter server build && pnpm --filter client build",
+    "start": "pnpm --filter server start",
+    "seed": "pnpm --filter server seed",
+    "test": "pnpm --filter server test",
+    "lint": "pnpm --filter server lint && pnpm --filter client lint",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
